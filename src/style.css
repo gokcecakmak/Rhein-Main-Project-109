@@ -129,3 +129,51 @@ footer .container {
 @media (max-width: 700px){
     .addresses { grid-template-columns: 1fr;}
 }
+
+/* ========= Design from the old website ============= */
+:root{
+    --orange:#f28c16;
+    --orange-dark: #ca710b;
+    --text: #373a3c;
+    --grey: #8d8d90;
+    --line: #dedee0;
+}
+body{
+    font-family: 'Lato', 'Helvetica Neue' Arial, sans-serif;
+    font-size: 16px;
+    color: var(--text);
+}
+/* logo and menu */
+.logo img {height: 50px; display: block;}
+nav ul{gap: 2.4rem;}
+nav a{color: #35353b; font-size: 15px}
+nav a:hover, nav a.active {color:var(--orange);}
+
+/* banner with the dice picture */
+.banner {
+    background: url('img/banner.jpg') center / cover no-repeat;
+    height: 300px;
+}
+
+/* orange pill button */
+button {
+    background: var(--orange);
+    padding: .4rem 2rem;
+    border-radius: 2rem;
+    font-size: 1.3em;
+    box-shadow: none;
+    filter: drop-shadow(2px 2px 2px rgba(0,0,0,.2));
+}
+
+button:hover{
+    background: var(--orange);
+    filter: drop-shadow(2px 2px 2px rgba(0,0,0,.4));
+}
+
+/* hedings like on the old website */
+.page h1{font-size: 1.3rem; font-weight: bold;}
+.page h2, .page h3 {font-size: 1.3rem; font-weight: bold; color: var(--orange);}
+
+/* Mehr erfahren links */
+.more {color: var(--grey);}
+.more:hover {color: var(--orange);}

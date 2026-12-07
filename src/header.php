@@ -6,13 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Stochastik Rhein-Main</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <!----- HEADER ----->
 <header>
     <div class="container">
-        <a href="index.php" class="logo">RHEIN-MAIN</a>
+        <a href="index.php" class="logo"><img src="img/logo.png" alt="Stochastik Rhein-Main"></a>
         <nav>
             <ul>
                 <li><a href="seminars.php" class="<?= $current === 'seminars.php' ? 'active' : '' ?>">Veranstaltungen &#9662;</a></li>
