@@ -117,3 +117,15 @@ footer .container {
 .page h2 {font-size: 18px; color: var(--orange); margin: 30px 0 10px;}
 .page a  {color: var(--orange);}
 .page a:hover {text-decoration: underline;}
+
+/* --------------Kontakt:addresses side by side------------ */
+.addresses{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+}
+.address {font-size: 13px; line-height: 1.7;}
+
+@media (max-width: 700px){
+    .addresses { grid-template-columns: 1fr;}
+}
