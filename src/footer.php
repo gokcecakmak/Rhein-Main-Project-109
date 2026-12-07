@@ -1,8 +1,8 @@
 <footer>
     <div class="container">
-        <div class="uni">Technische<br>Universität<br>Darmstadt</div>
-        <div class="uni">Goethe<br>Universität<br>Frankfurt am Main</div>
-        <div class="uni">Johannes Gutenberg<br>Universität Mainz</div>
+        <img class="uni-logo" src="img/tu_darmstadt_2.png" alt="Technische Universität Darmstadt">
+        <img class="uni-logo" src="img/gu_frankfurt.png" alt="Goethe-Universität Frankfurt am Main">
+        <img class="uni-logo" src="img/logo_mainz.png" alt="Johannes Gutenberg-Universität Mainz">
     </div>
 </footer>
 </body>

@@ -177,3 +177,15 @@ button:hover{
 /* Mehr erfahren links */
 .more {color: var(--grey);}
 .more:hover {color: var(--orange);}
+
+/* icons above the three columns */
+.feature .icon img {width: 85px; height: auto; margin-bottom: 15px;}
+
+/*bigger text in the columns, like the old website */
+.feature h3{font-size: 1.15rem;}
+.feature p, .more {font-size: 16px;}
+
+/* uni logos in the footer */
+.uni-logo {height: 70px; width: auto;}
+.uni-logo {filter: grayscale(100%); transition: filter .5s;}
+.uni-logo:hover {filter: grayscale(0%);}

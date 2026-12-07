@@ -10,7 +10,7 @@
     <div class="container">
         <div class="feature">
             <div class="icon">
-                <!-----"i" icon----->
+                <img src="img/icon_info.png" alt="">
             </div>
             <h3>Über uns</h3>
             <p>Stochastik Rhein-Main ist eine Kooperation der Arbeitsgruppen im Bereich
@@ -21,7 +21,7 @@
 
         <div class="feature highlight">
             <div class="icon">
-                <!-----calendar icon---->
+                <img src="img/icon_kalender_orange.png" alt="">
             </div>
             <h3>Veranstaltungen</h3>
             <p>Aktuelle Vorträge, Veranstaltungen, Meetings...</p>
@@ -30,7 +30,7 @@
 
         <div class="feature">
             <div class="icon">
-                <!-----people icon----->
+                <img src="img/icon_team.png" alt="">
             </div>
             <h3>Personen</h3>
             <p>Wissenschaftlerinnen und Wissenschaftler in den Arbeitsgruppen Stochastik
