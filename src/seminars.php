@@ -34,7 +34,7 @@ require __DIR__ . '/header.php';
             <option value="">All types</option>
             <option value="Oberseminar" <?= $type ==='Oberseminar' ? 'selected' : ''?>>Oberseminar</option>
             <option value="Workshop" <?= $type === 'Workshop' ? 'selected' : ''?>>Workshop</option>
-            <option value="Rhein-Main-Colloquium" <?= $type === 'Rhein-Main-Colloquium' ? 'selected' : '' ?>></option>
+            <option value="Rhein-Main-Colloquium" <?= $type === 'Rhein-Main-Colloquium' ? 'selected' : '' ?>>Rhein-Main-Colloquium</option>
         </select>
     </form>
 

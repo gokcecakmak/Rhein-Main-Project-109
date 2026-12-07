@@ -2,7 +2,7 @@
 
 <!----- BANNER ----->
 <section class="banner">
-    <a href="seminars.php" class="button">Aktuelle Verantaltungen</a>
+    <a href="seminars.php" class="button">Aktuelle Veranstaltungen</a>
 </section>
 
 <!-----THREE COLUMNS----->
