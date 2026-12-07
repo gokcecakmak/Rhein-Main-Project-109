@@ -16,7 +16,7 @@
             <p>Stochastik Rhein-Main ist eine Kooperation der Arbeitsgruppen im Bereich
                Wahrscheinlichkeitstheorie und Statistik der Universitäten Darmstadt,
                Frankfurt und Mainz...</p>
-            <a href="#" class="more">&raquo; Mehr erfahren</a>
+            <a href="ueber-uns.php" class="more">&raquo; Mehr erfahren</a>
         </div>
 
         <div class="feature highlight">
