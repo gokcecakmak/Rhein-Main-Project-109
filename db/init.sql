@@ -22,6 +22,14 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL
 ) DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE login_attempts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ip_address VARCHAR(45) NOT NULL,
+    attempted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_ip_time (ip_address, attempted_at)
+    INDEX idx_attempted_at (attempted_at)
+) DEFAULT CHARSET=utf8mb4;
+
 INSERT INTO seminars (type, title, speaker, starts_at, location, abstract, hidden) VALUES
 ('Oberseminar', 'Example Talk on Random Walks', 'Dr. Anna Example', '2026-12-10 16:15:00', 'TU Darmstadt, S2|15 Room 201', 'Short example abstract.', 0),
 ('Workshop', 'Example Workshop on Statistics', 'Prof. Max Example', '2026-12-17 10:00:00', 'Goethe University Frankfurt', 'Short example abstract.', 0),
