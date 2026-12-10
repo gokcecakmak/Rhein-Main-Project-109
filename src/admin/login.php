@@ -1,13 +1,5 @@
 <?php
-$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || (($_SERVER['SERVER_PORT'] ?? null) == 443);
-
-session_start([
-    'cookie_httponly' => true,
-    'cookie_secure'   => $isHttps,
-    'cookie_samesite' => 'Lax',
-]);
-
+require __DIR__ . '/auth.php';
 require __DIR__ . '/../db.php';
 
 if (empty($_SESSION['csrf_token'])) {
@@ -19,7 +11,7 @@ $isSuccess = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pdo->exec(
-        'DELETE FROM login_attempts WHERE attempted_at < DATE_SUB(NOW(), INTERVAL 15 MINUTE)'
+        'DELETE FROM login_attempts WHERE attempted_at < DATE_SUB(NOW(), INTERVAL 10 MINUTE)'
     );
     $csrfToken = $_POST['csrf_token'] ?? '';
     $username  = $_POST['username'] ?? '';
@@ -66,6 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $message = 'Login successful';
             $isSuccess = true;
+            header('Location: dashboard.php');
+            exit;
         } else {
             // 3. Record failed attempt
             $logStmt = $pdo->prepare(

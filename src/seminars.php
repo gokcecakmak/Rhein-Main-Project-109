@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/db.php';
 
-$type = $_GET['type'] ?? '';
+$type = is_string($_GET['type'] ?? null) ? $_GET['type'] : '';
 
 $sql = "SELECT * FROM seminars
         WHERE hidden = 0 AND starts_at >= NOW()";
