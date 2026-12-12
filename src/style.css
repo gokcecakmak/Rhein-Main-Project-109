@@ -139,7 +139,7 @@ footer .container {
     --line: #dedee0;
 }
 body{
-    font-family: 'Lato', 'Helvetica Neue' Arial, sans-serif;
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
     font-size: 16px;
     color: var(--text);
 }
@@ -156,7 +156,7 @@ nav a:hover, nav a.active {color:var(--orange);}
 }
 
 /* orange pill button */
-button {
+.button {
     background: var(--orange);
     padding: .4rem 2rem;
     border-radius: 2rem;
@@ -165,7 +165,7 @@ button {
     filter: drop-shadow(2px 2px 2px rgba(0,0,0,.2));
 }
 
-button:hover{
+.button:hover{
     background: var(--orange);
     filter: drop-shadow(2px 2px 2px rgba(0,0,0,.4));
 }
@@ -287,3 +287,54 @@ button:hover{
     margin: 60px 0 0;
 }
 .page h1{color: var(--orange);}
+
+/* ---------- hand cursor ---------- */
+.zoomable { cursor: pointer; }
+
+/* ---------- Enlarged image like the old site ---------- */
+.lightbox {
+    border: none;
+    padding: 15px;
+    background: #fff;
+    overflow: visible;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .5);
+}
+.lightbox::backdrop { background: rgba(0, 0, 0, .65); }
+.lightbox img {
+    display: block;
+    max-width: 80vw;
+    max-height: 75vh;
+}
+
+/* Round close button, top right */
+.lightbox-close {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: #222;
+    color: #fff;
+    font-size: 20px;
+    line-height: 26px;
+    cursor: pointer;
+}
+
+/* Dark caption bar below the image */
+.lightbox-caption {
+    position: absolute;
+    left: 50%;
+    bottom: -45px;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 5px 15px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, .85);
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}

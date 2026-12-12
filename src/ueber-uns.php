@@ -24,7 +24,15 @@
     <!-- Right: map -->
     <div class="about-map">
         <h3>Die Rhein-Main-Universitäten<br>Geografische Lage</h3>
-        <img src="img/lageplan.png" alt="Lageplan der Universitäten Darmstadt, Frankfurt und Mainz">
+        <img class="zoomable" src="img/lageplan.png"
+            alt="Lageplan der Universitäten Darmstadt, Frankfurt und Mainz"
+            onclick="document.getElementById('map-dialog').showModal()">
+
+        <dialog id="map-dialog" class="lightbox" onclick="this.close()">
+            <button class="lightbox-close" aria-label="Schließen">×</button>
+            <img src="img/lageplan.png" alt="Lageplan der Universitäten Darmstadt, Frankfurt und Mainz">
+            <p class="lightbox-caption">Die Rhein-Main-Universitäten – Geografische Lage</p>
+        </dialog>
     </div>
 </div>
 
