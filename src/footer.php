@@ -31,9 +31,12 @@
             <p>
                 Telefon: +49 6151 16-23380<br>
                 Telefax: +49 6151 16-23381<br>
-                ✉ <a href="mailto:info@stochastik-rhein-main.de">info@stochastik-rhein-main.de</a><br>
-                ↗ <a href="https://www.stochastik-rhein-main.de" target="_blank" rel="noopener">www.stochastik-rhein-main.de</a>
-            </p>
+                <a class="icon-link" href="mailto:info@stochastik-rhein-main.de">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>info@stochastik-rhein-main.de
+                </a><br>
+                 <a class="icon-link" href="https://www.stochastik-rhein-main.de" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>www.stochastik-rhein-main.de
+                </a>
         </div>
     </div>
 </section>
