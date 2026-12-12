@@ -11,6 +11,8 @@
 </head>
 <body>
 
+<div class="topbar"></div>
+
 <!----- HEADER ----->
 <header>
     <div class="container">

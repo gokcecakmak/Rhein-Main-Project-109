@@ -31,12 +31,15 @@
             <p>
                 Telefon: +49 6151 16-23380<br>
                 Telefax: +49 6151 16-23381<br>
-                <a href="mailto:info@stochastik-rhein-main.de">info@stochastik-rhein-main.de</a>
+                ✉ <a href="mailto:info@stochastik-rhein-main.de">info@stochastik-rhein-main.de</a><br>
+                ↗ <a href="https://www.stochastik-rhein-main.de" target="_blank" rel="noopener">www.stochastik-rhein-main.de</a>
             </p>
         </div>
     </div>
 </section>
-
+    <div class="footer-bottom">
+        <div class="container">Technische Universität Darmstadt</div>
+    </div>
 </body>
 </html>
 

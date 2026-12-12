@@ -217,3 +217,16 @@ button:hover{
 .footer-dark a {color: #a4a4a3;}
 .footer-dark a:hover{color: var(--orange);}
 .footer-dark p{margin: 0 0 1em;}
+
+/* ----------- Teal top bar ----------- */
+.topbar {
+    background: #0d93ae;
+    height: 40px;
+}
+
+/* ----------------- Darker bar at the very bottom ---------- */
+.footer-bottom {
+    background: #57585c;
+    color: #a4a4a3;
+    padding: 1rem 0;
+}
