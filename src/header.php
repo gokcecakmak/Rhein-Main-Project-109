@@ -22,7 +22,7 @@
                 <li><a href="#">Personen &#9662;</a></li>
                 <li><a href="kontakt.php" class="<?= $current === 'kontakt.php' ? 'active' : '' ?>">Kontakt</a></li>
                 <li><a href="#">News</a></li>
-                <li><a href="index.php" class="index.php" class="<?= $current === 'index.php' ? 'active' : '' ?>">Startseite</a></li>
+                <li><a href="index.php" class="<?= $current === 'index.php' ? 'active' : '' ?>">Startseite</a></li>
             </ul>
         </nav>
     </div>
