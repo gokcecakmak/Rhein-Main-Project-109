@@ -241,3 +241,49 @@ button:hover{
     stroke: currentColor;
     stroke-width: 1.5;
 }
+
+/* --------- Banner on subpages -------- */
+.page-banner {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* ---------- Ueber uns: text left, map right -------- */
+.page-wide {max-width: 1100px;}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 50px;
+    align-items: start;
+}
+.about-map h3 {
+    font-size: 1rem;
+    color: var(--orange);
+    margin: 0 0 10px;
+}
+.about-map img{
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* On phones: below each other */
+@media(max-width: 800px){
+    .about-grid{grid-template-columns: 1fr;}
+}
+
+/* -------- Text on the page banner -----------*/
+.page-banner{
+    display: flex;
+    align-items: center;
+}
+.page-banner .container{ width: 100%;}
+.banner-title{
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 300;
+    margin: 60px 0 0;
+}
+.page h1{color: var(--orange);}
