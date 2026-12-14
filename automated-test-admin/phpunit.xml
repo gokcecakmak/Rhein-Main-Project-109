@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="tests/bootstrap.php" colors="true" testdox="true">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Http">
+            <directory>tests/Http</directory>
+        </testsuite>
+    </testsuites>
+
+    <php>
+        <!-- Testler AYRI bir veritabanı kullanır; gerçek verilere dokunulmaz.
+             force="false": aynı isimde bir ortam değişkeni varsa o kullanılır
+             (ör. Docker içinde DB_HOST=db). -->
+        <env name="TEST_DB_HOST" value="127.0.0.1" force="false"/>
+        <env name="TEST_DB_NAME" value="seminars_test" force="false"/>
+        <env name="TEST_DB_USER" value="test" force="false"/>
+        <env name="TEST_DB_PASS" value="test" force="false"/>
+        <env name="TEST_SERVER_PORT" value="8089" force="false"/>
+    </php>
+</phpunit>
