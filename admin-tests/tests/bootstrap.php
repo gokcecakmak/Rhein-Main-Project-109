@@ -31,14 +31,14 @@ $pdo = new PDO(
 );
 $pdo->exec(file_get_contents(__DIR__ . '/schema.sql'));
 
-// 2. Start the server (document root = src/, so URLs look like /admin/login.php)
+// 2. Start the server (document root = the project's src/ folder, so URLs look like /admin/login.php)
 $env = array_merge(getenv(), [
     'DB_HOST' => $dbHost,
     'DB_NAME' => $dbName,
     'DB_USER' => $dbUser,
     'DB_PASS' => $dbPass,
 ]);
-$docRoot = realpath(__DIR__ . '/../src');
+$docRoot = realpath(__DIR__ . '/../../src');
 $server = proc_open(
     ['php', '-d', 'display_errors=0', '-d', 'log_errors=1', '-S', "127.0.0.1:$port", '-t', $docRoot],
     [1 => ['file', '/dev/null', 'w'], 2 => ['file', sys_get_temp_dir() . '/php-test-server.log', 'w']],
