@@ -1,9 +1,49 @@
+<!-- University logos -->
 <footer>
     <div class="container">
-        <div class="uni">Technische<br>Universität<br>Darmstadt</div>
-        <div class="uni">Goethe<br>Universität<br>Frankfurt am Main</div>
-        <div class="uni">Johannes Gutenberg<br>Universität Mainz</div>
+        <img class="uni-logo" src="img/tu_darmstadt_2.png" alt="Technische Universität Darmstadt">
+        <img class="uni-logo" src="img/gu_frankfurt.png" alt="Goethe-Universität Frankfurt am Main">
+        <img class="uni-logo" src="img/logo_mainz.png" alt="Johannes Gutenberg-Universität Mainz">
     </div>
 </footer>
+
+<!-- Dark footer -->
+ <section class="footer-dark">
+    <div class="container">
+        <div class="footer-col">
+            <h4>Überblick</h4>
+            <ul>
+                <li><a href="kontakt.php">Kontakt</a></li>
+                <li><a href="impressum.php">Impressum</a></li>
+                <li><a href="datenschutz.php">Datenschutz</a></li>
+                <li><a href="sitemap.php">Site map</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Kontakt</h4>
+            <p>
+                Fachbereich Mathematik - Stochastik<br>
+                Technische Universität Darmstadt<br>
+                Schlossgartenstraße 7<br>
+                64289 Darmstadt
+            </p>
+            <p>
+                Telefon: +49 6151 16-23380<br>
+                Telefax: +49 6151 16-23381<br>
+                <a class="icon-link" href="mailto:info@stochastik-rhein-main.de">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>info@stochastik-rhein-main.de
+                </a><br>
+                 <a class="icon-link" href="https://www.stochastik-rhein-main.de" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>www.stochastik-rhein-main.de
+                </a>
+            </p>
+        </div>
+    </div>
+</section>
+    <div class="footer-bottom">
+        <div class="container">Technische Universität Darmstadt</div>
+    </div>
 </body>
 </html>
+
