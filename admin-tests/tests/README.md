@@ -14,7 +14,7 @@ the login rate limit and adding, editing, hiding and deleting seminars and peopl
 
 1. `tests/bootstrap.php` creates a **separate test database** from scratch with
    `tests/schema.sql`. The real `seminars` database is never touched.
-2. It starts PHP's built-in web server (`php -S`) with `src/` as document root,
+2. It starts PHP's built-in web server (`php -S`) with the project's `src/` folder as document root,
    connected to the test database.
 3. The tests send real HTTP requests to the pages and check the responses and
    the database.
@@ -25,10 +25,13 @@ the login rate limit and adding, editing, hiding and deleting seminars and peopl
 
 ## On GitHub
 
-`.github/workflows/tests.yml` runs the tests in GitHub Actions on every push and
-pull request (including a MySQL database). Results: **Actions** tab of the repository.
+`.github/workflows/tests.yml` runs the tests in GitHub Actions on every pull request
+and every push to `main` (including a MySQL database). Results: **Actions** tab of the repository.
 
 ## Running locally (optional)
+
+Run all commands inside the `admin-tests/` folder. Requires PHP 8.4 with `pdo_mysql`
+and `curl`, Composer and a MySQL/MariaDB server.
 
 Once:
 
@@ -51,11 +54,3 @@ vendor/bin/phpunit                    # all tests
 vendor/bin/phpunit --testsuite Unit   # unit tests only (fast)
 vendor/bin/phpunit --filter Login     # only tests with "Login" in the name
 ```
-
-Inside Docker, if the database container is called `db`:
-
-```bash
-docker compose exec -e TEST_DB_HOST=db <php-service> vendor/bin/phpunit
-```
-
-The PHP container needs the `pdo_mysql` and `curl` extensions.
