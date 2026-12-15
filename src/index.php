@@ -35,7 +35,7 @@
             <h3>Personen</h3>
             <p>Wissenschaftlerinnen und Wissenschaftler in den Arbeitsgruppen Stochastik
                der Rhein-Main-Universitäten.</p>
-            <a href="#" class="more">&raquo; Mehr erfahren</a>
+            <a href="personen.php" class="more">&raquo; Mehr erfahren</a>
         </div>
     </div>
 </section>
