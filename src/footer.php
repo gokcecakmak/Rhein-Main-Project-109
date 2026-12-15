@@ -13,10 +13,10 @@
         <div class="footer-col">
             <h4>Überblick</h4>
             <ul>
-                <li><a href="index.php">Startseite</a></li>
-                <li><a href="seminars.php">Veranstaltungen</a></li>
-                <li><a href="ueber-uns.php">Über uns</a></li>
                 <li><a href="kontakt.php">Kontakt</a></li>
+                <li><a href="impressum.php">Impressum</a></li>
+                <li><a href="datenschutz.php">Datenschutz</a></li>
+                <li><a href="sitemap.php">Site map</a></li>
             </ul>
         </div>
 
@@ -37,6 +37,7 @@
                  <a class="icon-link" href="https://www.stochastik-rhein-main.de" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>www.stochastik-rhein-main.de
                 </a>
+            </p>
         </div>
     </div>
 </section>
