@@ -21,14 +21,6 @@ $navTypes = $pdo->query(
 
 <div class="topbar">
     <div class="topbar-inner">
-        <form class="search" action="suche.php" method="get" role="search">
-            <input type="search" name="q" placeholder="Suchen" aria-label="Suchen">
-            <button type="submit" aria-label="Suchen">
-                <!-- magnifying glass -->
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
-            </button>
-        </form>
-
         <div class="languages">
             <button type="button" class="languages-toggle" aria-haspopup="true">
                 <!--globe-->
@@ -69,12 +61,11 @@ $navTypes = $pdo->query(
                     <a href="personen.php" class="<?= $current === 'personen.php' ? 'active' : '' ?>">Personen &#9663;</a>
                     <ul class="dropdown">
                         <li><a href="darmstadt.php">TU Darmstadt</a></li>
-                        <li><a href="frankfurt.php">Goether Universität Frankfurt</a></li>
+                        <li><a href="frankfurt.php">Goethe Universität Frankfurt</a></li>
                         <li><a href="mainz.php">JG|U Mainz</a></li>
                     </ul>
                 </li>
                 <li><a href="kontakt.php" class="<?= $current === 'kontakt.php' ? 'active' : '' ?>">Kontakt</a></li>
-                <li><a href="#">News</a></li>
                 <li><a href="index.php" class="<?= $current === 'index.php' ? 'active' : '' ?>">Startseite</a></li>
             </ul>
         </nav>
