@@ -3,9 +3,9 @@
 $location = is_string($_GET['location'] ?? null) ? $_GET['location'] : '';
 
 $sidebarLinks =[
-    ['label' => 'TU Darmstadt', 'href' => 'personen.php?location=Darmstadt', 'active' => $location === 'Darmstadt'],
-    ['label' => 'Goethe Universität Frankfurt', 'href' => 'personen.php?location=Frankfurt', 'active' => $location === 'Frankfurt'],
-    ['label' => 'JG|U Mainz', 'href' => 'personen.php?location=Mainz', 'active' => $location === 'Mainz'],
+    ['label' => 'TU Darmstadt', 'href' => 'darmstadt.php', 'active' => $location === 'Darmstadt'],
+    ['label' => 'Goethe Universität Frankfurt', 'href' => 'frankfurt.php', 'active' => $location === 'Frankfurt'],
+    ['label' => 'JG|U Mainz', 'href' => 'mainz.php', 'active' => $location === 'Mainz'],
 ];
 
 require __DIR__ . '/header.php'; ?>
