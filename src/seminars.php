@@ -133,7 +133,7 @@ require __DIR__ . '/header.php';
         <!-- Sidebar: types from the database -->
         <aside class="sidebar">
             <ul>
-                <li><a href="seminars.php" class="<?= $type === '' && !$archive ? 'active' : '' ?>">Aktuelle Veranstaltunngen</a></li>
+                <li><a href="seminars.php" class="<?= $type === '' && !$archive ? 'active' : '' ?>">Aktuelle Veranstaltungen</a></li>
                 <?php foreach ($types as $t): ?>
                     <li>
                         <a href="<?= e(seminars_link($t, $archive)) ?>" class="<?= $type === $t ? 'active' : '' ?>"><?= e($t) ?></a>
@@ -194,7 +194,7 @@ require __DIR__ . '/header.php';
 
             <p class="archive-link">
                 <?php if ($archive):?>
-                    <a href="<?= e(seminars_link($type, false)) ?>">&raquo; Aktuelle Veranstaltugen<?= $type !== '' ? ' ' . e($type) : ''?></a>
+                    <a href="<?= e(seminars_link($type, false)) ?>">&raquo; Aktuelle Veranstaltungen<?= $type !== '' ? ' ' . e($type) : ''?></a>
                 <?php else: ?>
                     <a href="<?= e(seminars_link($type, true)) ?>">&raquo; Archiv<?= $type !== '' ? ' ' . e($type) : ''?></a>
                 <?php endif; ?>
