@@ -746,3 +746,63 @@ nav .dropdown a:hover {
         margin-bottom: 4px;
     }
 }
+
+/* ============ Mobile and small windows ========== */
+
+/* ☰ button: hidden on big screens */
+.menu-toggle {
+    display: none;
+    background: none; 
+    border: 0;
+    font-size: 28px;
+    color: #35353b;
+    cursor: pointer;
+    filter: none;
+    padding: 0;
+}
+
+@media (max-width: 900px) {
+
+    /* header: logo left, ☰right, menu below */
+    header .container {flex-wrap: wrap;}
+    .menu-toggle {display: block;}
+    .logo img {height: 40px;}
+
+    /* Menu hidden until ☰  is clicked */
+    header nav {display: none; width: 100%;}
+    header nav.open {display: block;}
+
+    header nav ul {
+        flex-direction: column;
+        gap: 0;
+        margin-top: 15px;
+    }
+    header nav li a {
+        display: block;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+    }
+    /* Dropdowns: always open, indented under their item */
+    nav .dropdown {
+        display: block;
+        position: static;
+        border: 0;
+        box-shadow: none;
+        min-width: 0;
+        padding-left: 20px;
+    }
+    nav .dropdown a {white-space: normal;}
+
+    /* Start page: columns below each other */
+    .features .container {grid-template-columns: 1fr;}
+
+    /* Banners smaller */
+    .banner {height: 200px;}
+    .page-banner{height: 150px;}
+    .banner-title {font-size: 1.5rem; margin-top: 30px;}
+
+    /* Footer: logos and columns below each other */
+    footer .container {flex-direction: column; gap: 25px;}
+    .uni-logo {height: 55px;}
+    .footer-dark .container {flex-direction: column; gap: 10px;}
+}
