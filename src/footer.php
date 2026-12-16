@@ -1,9 +1,9 @@
 <!-- University logos -->
 <footer>
     <div class="container">
-        <img class="uni-logo" src="img/tu_darmstadt_2.png" alt="Technische Universität Darmstadt">
-        <img class="uni-logo" src="img/gu_frankfurt.png" alt="Goethe-Universität Frankfurt am Main">
-        <img class="uni-logo" src="img/logo_mainz.png" alt="Johannes Gutenberg-Universität Mainz">
+        <a href="https://www.tu-darmstadt.de/"><img class="uni-logo" src="img/tu_darmstadt_2.png" alt="Technische Universität Darmstadt"></a>
+        <a href="https://www.uni-frankfurt.de/de"><img class="uni-logo" src="img/gu_frankfurt.png" alt="Goethe-Universität Frankfurt am Main"></a>
+        <a href="https://www.uni-mainz.de/"><img class="uni-logo" src="img/logo_mainz.png" alt="Johannes Gutenberg-Universität Mainz"></a>
     </div>
 </footer>
 
