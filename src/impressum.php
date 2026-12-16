@@ -51,9 +51,6 @@
 
 		        <h3>Konzeption und Design</h3>
                 <p>cc design | Constanze Cassier | Dipl. -Designerin<br>
-                Gabriele-von-Fechenbach-Straße 5<br>
-                64807 Dieburg<br>
-                Telefon: 06071 210899<br>
                 <a href="mailto:cc@constanzecassier.de">cc@constanzecassier.de</a></p>
 
 			    <h3>Konzeption und TYPO3-Realisierung</h3>
