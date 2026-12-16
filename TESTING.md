@@ -27,6 +27,15 @@ Admin area
 - T11: Deleting a seminar removes it from the public list.
 - T12: Adding, editing and deleting people works in the dashboard.
 
+Frontend (design and pages)
+- T13: All menu links (Startseite, Seminare, Personen, Über uns, Kontakt) open the right page.
+- T14: The current page is highlighted in the menu.
+- T15: Über uns, Kontakt, Personen, Impressum, Datenschutz and Sitemap load without errors.
+- T16: Footer links work.
+- T17: The design matches the old website (logo, banner, colors, font).
+- T18: The pages look correct in Chrome, Firefox and Safari.
+- T19: The pages are usable in the mobile view (browser dev tools).
+
 ## Automated check
 GitHub Actions (`.github/workflows/ci.yml`) checks the PHP syntax of all files in `src/` for every pull request. Results: Actions tab of the repository.
 
