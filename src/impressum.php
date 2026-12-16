@@ -53,13 +53,10 @@
                 <p>cc design | Constanze Cassier | Dipl. -Designerin<br>
                 <a href="mailto:cc@constanzecassier.de">cc@constanzecassier.de</a></p>
 
-			    <h3>Konzeption und TYPO3-Realisierung</h3>
-			    <p>Designwerkstatt Dana Brösdorf<br>
-                Forststraße 24a<br>
-                64732 Bad König<br>
-                Telefon: 06063 5036879<br>
-                <a href="mailto:info@designerwerkstatt.net">info@designerwerkstatt.net</a><br>
-                <a href="https://www.designerwerkstatt.net" target="_blank" real="noopener">www.designerwerkstatt.net</a></p>
+			    <h3>Umsetzung</h3>
+                <p>Studierende des Teamprojekts Softwareentwicklung(TPSE)<br>
+                Technische Universität Darmstadt, Wintersemester 2026/27<br>
+                Gökce Cakmak, Yagmur Seven, Arusyak Grigoryan, Selma Naz Öner, Arda Ege Karakaslioglu, Yu Xian Khoo
 			    </div>
             </div>
         </div>
