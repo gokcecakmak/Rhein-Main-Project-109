@@ -47,6 +47,8 @@ $navTypes = $pdo->query(
 <header>
     <div class="container">
         <a href="index.php" class="logo"><img src="img/logo.png" alt="Stochastik Rhein-Main"></a>
+        <button class="menu-toggle" aria-label="Menü öffnen"
+            onclick="document.querySelector('header nav').classList.toggle('open')">☰</button>
         <nav>
             <ul>
                 <li class="has-dropdown">
