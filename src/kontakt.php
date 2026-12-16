@@ -16,49 +16,6 @@
 
 <div class="container page page-wide">
     <div class="contact-grid">
-
-        <!-- Left: contact form (sending is done by the backend later) -->
-        <div>
-            <h1>Kontaktformular</h1>
-            <form class="contact-form" method="post" action="#">
-
-                <fieldset>
-                    <legend>Persönliche Daten</legend>
-                    <label for="name">Name *</label>
-                    <input type="text" id="name" name="name" required>
-
-                    <label for="email">E-Mail *</label>
-                    <input type="email" id="email" name="email" required>
-
-                    <label for="phone">Telefonnummer</label>
-                    <input type="tel" id="phone" name="phone">
-                </fieldset>
-
-                <fieldset>
-                    <legend>Mitteilung</legend>
-                    <label for="subject">Betreff</label>
-                    <input type="text" id="subject" name="subject">
-
-                    <label for="message">Mitteilung</label>
-                    <textarea id="message" name="message" rows="5"></textarea>
-                </fieldset>
-
-                <fieldset>
-                    <legend>Nachricht senden</legend>
-                    <label for="recipient">Empfänger *</label>
-                    <select id="recipient" name="recipient" required>
-                        <option value="">Bitte wählen</option>
-                        <option value="darmstadt">TU Darmstadt</option>
-                        <option value="frankfurt">Goethe-Universität Frankfurt</option>
-                        <option value="mainz">JGU Mainz</option>
-                    </select>
-
-                    <button type="submit" class="form-submit">Senden</button>
-                </fieldset>
-
-            </form>
-        </div>
-
         <!-- Right: addresses -->
         <div class="contact-addresses">
             <h2>Postanschriften</h2>
@@ -66,7 +23,10 @@
             <p><strong>Fachbereich Mathematik - Stochastik</strong><br>
             Technische Universität Darmstadt<br>
             Schlossgartenstraße 7<br>
-            64289 Darmstadt</p>
+            64289 Darmstadt<br>
+            <a class="icon-link" href="mailto:frohn@mathematik.tu-darmstadt.de">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>frohn@mathematik.tu-darmstadt.de
+            </a><br></p>
 
             <p><strong>Institut für Mathematik - Fachbereich Stochastik</strong><br>
             Johann Wolfgang Goethe-Universität Frankfurt<br>
