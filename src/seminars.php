@@ -10,6 +10,9 @@ function e($t) {
 // ?type=...  (from the sidebar)
 $type = is_string($_GET['type'] ?? null) ? $_GET['type'] : '';
 
+// ?archive=1 searches for past seminars instead of upcoming ones
+$archive = ($_GET['archive'] ?? '') === '1';
+
 // Reads one date from three dropdowns (e.g. from_d, from_m, from_y).
 // Returns "YYYY-MM-DD", or null if not all three are filled in / the date doesn't exist.
 function read_date($prefix) {
@@ -26,7 +29,7 @@ $to   = read_date('to');
 
 // ---------- 2. Sidebar: all types that exist in the database ----------
 $types = $pdo->query(
-    "SELECT DISTINCT type FROM seminars WHERE hidden = 0 ORDER BY type"
+    "SELECT DISTINCT type FROM seminars WHERE hidden = 0 ORDER BY type = 'Andere Veranstaltungen', type"
 )->fetchAll(PDO::FETCH_COLUMN);
 
 // ---------- 3. Build the query ----------
@@ -43,6 +46,9 @@ if ($from !== null || $to !== null) {
         $sql .= " AND starts_at <= ?";
         $params[] = $to . ' 23:59:59';
     }
+} elseif ($archive){
+    //Archive
+    $sql .= " AND starts_at < NOW()";
 } else {
     // No period: only upcoming seminars
     $sql .= " AND starts_at >= NOW()";
@@ -53,14 +59,27 @@ if ($type !== '') {
     $params[] = $type;
 }
 
-$sql .= " ORDER BY starts_at ASC";
+//Archive: newest first. Upcoming: soonest first
+$sql .= $archive ? " ORDER BY starts_at DESC" : " ORDER BY starts_at ASC";
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $seminars = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Title for banner + breadcrumb: the chosen type, or "Aktuelle Veranstaltungen"
-$pageTitle = $type !== '' ? $type : 'Aktuelle Veranstaltungen';
+//Title for banner + breadcrumb: the chosen type
+if ($archive){
+    $pageTitle = $type !== '' ? 'Archiv' . $type : 'Archiv';
+} else {
+    $pageTitle = $type !== '' ? $type : 'Aktuelle Veranstaltungen';
+}
+
+//builds a link to the page
+function seminars_link($type, $archive){
+    $q = [];
+    if ($type !== '')$q['type'] = $type;
+    if ($archive) $q['archive'] = '1';
+    return 'seminars.php' . ($q ? '?' . http_build_query($q) : '');
+}
 
 // Prints the day / month / year dropdowns for one date
 function date_selects($prefix) {
@@ -114,12 +133,13 @@ require __DIR__ . '/header.php';
         <!-- Sidebar: types from the database -->
         <aside class="sidebar">
             <ul>
-                <li><a href="seminars.php" class="<?= $type === '' ? 'active' : '' ?>">Aktuelle Veranstaltungen</a></li>
+                <li><a href="seminars.php" class="<?= $type === '' && !$archive ? 'active' : '' ?>">Aktuelle Veranstaltunngen</a></li>
                 <?php foreach ($types as $t): ?>
                     <li>
-                        <a href="seminars.php?type=<?= urlencode($t) ?>" class="<?= $type === $t ? 'active' : '' ?>"><?= e($t) ?></a>
+                        <a href="<?= e(seminars_link($t, $archive)) ?>" class="<?= $type === $t ? 'active' : '' ?>"><?= e($t) ?></a>
                     </li>
                 <?php endforeach; ?>
+                <li><a href="seminars.php?=archive=1" class="<?= $archive && $type === '' ? 'active' : '' ?>">Archiv</a></li>
             </ul>
         </aside>
 
@@ -172,6 +192,13 @@ require __DIR__ . '/header.php';
                 </article>
             <?php endforeach; ?>
 
+            <p class="archive-link">
+                <?php if ($archive):?>
+                    <a href="<?= e(seminars_link($type, false)) ?>">&raquo; Aktuelle Veranstaltugen<?= $type !== '' ? ' ' . e($type) : ''?></a>
+                <?php else: ?>
+                    <a href="<?= e(seminars_link($type, true)) ?>">&raquo; Archiv<?= $type !== '' ? ' ' . e($type) : ''?></a>
+                <?php endif; ?>
+            </p>
         </div>
     </div>
 </div>
