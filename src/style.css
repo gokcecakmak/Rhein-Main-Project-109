@@ -806,3 +806,58 @@ nav .dropdown a:hover {
     .uni-logo {height: 55px;}
     .footer-dark .container {flex-direction: column; gap: 10px;}
 }
+
+/* ==================Archive page search button=============== */
+.archive-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 18px;
+}
+
+.archive-search label {
+    white-space: nowrap;
+}
+
+.archive-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #fff;
+    font: inherit;
+    font-size: 15px;
+}
+
+.archive-search input:focus{
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(242, 140, 22, .2);
+}
+
+.filter-box .archive-search button{
+    background: #efefef;
+    color: var(--text);
+    border: 1px solid #8d8d90;
+    border-radius: 3px;
+    padding: 7px 16px;
+    font: inherit;
+    font-size: 15px;
+    filter: none;
+    cursor: pointer;
+}
+
+.filter-box .archive-search button:hover{
+    background: #e2e2e2;
+}
+
+@media (max-width: 600px){
+    .archive-search{
+        flex-wrap: wrap;
+    }
+
+    .archive-search input{
+        flex-basis: 100%;
+    }
+}
