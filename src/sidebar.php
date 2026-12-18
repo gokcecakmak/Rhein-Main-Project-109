@@ -1,10 +1,10 @@
 <?php 
 if (!isset($sidebarLinks)){
     $infoPages = [
-        'kontakt.php' => 'Kontakt',
-        'impressum.php' => 'Impressum',
-        'datenschutz.php' => 'Datenschutz',
-        'sitemap.php' => 'Site map',
+        'kontakt.php' => t_raw('nav_contact'),
+        'impressum.php' => t_raw('imprint'),
+        'datenschutz.php' => t_raw('privacy'),
+        'sitemap.php' => t_raw('sitemap'),
     ];
     $sidebarLinks = [];
     foreach ($infoPages as $file => $label){

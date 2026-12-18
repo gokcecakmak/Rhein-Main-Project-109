@@ -2,23 +2,26 @@
 
 <section class="page-banner" style="background-image: url('img/banner-ueber-uns.jpg');">
     <div class="container">
-        <h2 class="banner-title">Datenschutz</h2>
+        <h2 class="banner-title"><?= t('privacy')?></h2>
     </div>
 </section>
 
 <div class="container breadcrumb">
-    <a href="index.php" aria-label="Startseite">
+    <a href="index.php" aria-label="<?= t('nav_home')?>">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>
     </a>
     <span>/</span>
-    <a href="datenschutz.php">Datenschutz</a>
+    <?= t('privacy')?>
 </div>
 
 <div class="container page page-wide">
     <div class="with-sidebar">
         <?php require __DIR__ . '/sidebar.php'; ?>
         <div class="page-content">
-		    <h1>Datenschutzerklärung</h1>
+		    <h1><?= t('privacy_title')?></h1>
+            <?php if ($lang === 'en'): ?>
+                <p class="german-only"><?= t('german_only')?></p>
+            <?php endif; ?>
 		    <h2>Datenschutz</h2>
 			<p>Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
             <p>Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder E-Mail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.</p>
