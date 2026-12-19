@@ -13,7 +13,7 @@ $navTypes = $pdo->query(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Stochastik Rhein-Main</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css')?>">
     <link rel="icon" href="img/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
@@ -61,9 +61,9 @@ $navTypes = $pdo->query(
                 <li class="has-dropdown">
                     <a href="personen.php" class="<?= $current === 'personen.php' ? 'active' : '' ?>"><?= t('nav_people')?> &#9663;</a>
                     <ul class="dropdown">
-                        <li><a href="darmstadt.php">TU Darmstadt</a></li>
-                        <li><a href="frankfurt.php">Goethe Universität Frankfurt</a></li>
-                        <li><a href="mainz.php">JG|U Mainz</a></li>
+                        <li><a href="personen.php?location=Darmstadt">TU Darmstadt</a></li>
+                        <li><a href="personen.php?location=Frankfurt">Goethe Universität Frankfurt</a></li>
+                        <li><a href="personen.php?location=Mainz">JG|U Mainz</a></li>
                     </ul>
                 </li>
                 <li><a href="kontakt.php" class="<?= $current === 'kontakt.php' ? 'active' : '' ?>"><?= t('nav_contact')?></a></li>

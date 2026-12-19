@@ -52,12 +52,12 @@ return [
 
     //Personen
     'people_title' => 'Arbeitsgruppen Stochastik',
-    'people_intro' => 'Hier finden Sie die Wissenschaftlerinnen und Wissenschaftler im Bereich Stochastik der Universitäten',
+    'people_intro' => 'Hier finden Sie die Wissenschaftlerinnen und Wissenschaftler im Bereich Stochastik der Universitäten ',
     'and' => 'und',
     'people_full_list' => 'Für eine vollständige Liste aller Mitarbeiter der entsprechenden Arbeitsgruppen benutzen Sie bitte folgende externe Links:',
     'people_group_site' => 'Website der AG Stochastik',
 
-    //Kontak, Über uns, Sitemap, datenschutz
+    //Kontakt, Über uns, Sitemap, datenschutz
     'postal_addresses' => 'Postanschirften',
     'about_banner' => 'Rhein-Main-Universitäten',
     'map_title_1' => 'Die Rhein-Main-Universitäten',
@@ -68,4 +68,7 @@ return [
     'former_members' => 'Ehemalige',
     'privacy_title' => 'Datenschutzerklärung',
     'german_only' => '',
+
+    'no_people' => 'Momentan sind hier keine Personen eingetragen.',
+    'no_former_people' => 'Momentan sind hier keine ehemaligen Mitglieder eingetragen.',
 ];

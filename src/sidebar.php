@@ -16,7 +16,7 @@ if (!isset($sidebarLinks)){
 <aside class="sidebar">
     <ul>
         <?php foreach ($sidebarLinks as $link): ?>
-            <li>
+            <li class="<?= !empty($link['sub']) ? 'sidebar-sub' : '' ?>">
                 <a href="<?= htmlspecialchars($link['href'], ENT_QUOTES, 'UTF-8') ?>" class="<?= $link['active'] ? 'active' : '' ?>">
                     <?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8')?>
                 </a>

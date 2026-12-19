@@ -1,12 +1,48 @@
 <?php 
+require_once __DIR__ . '/lang.php';
+require_once __DIR__ . '/db.php';
 
 $location = is_string($_GET['location'] ?? null) ? $_GET['location'] : '';
 
-$sidebarLinks =[
-    ['label' => 'TU Darmstadt', 'href' => 'darmstadt.php', 'active' => $location === 'Darmstadt'],
-    ['label' => 'Goethe Universität Frankfurt', 'href' => 'frankfurt.php', 'active' => $location === 'Frankfurt'],
-    ['label' => 'JG|U Mainz', 'href' => 'mainz.php', 'active' => $location === 'Mainz'],
+//former=1 means former members (ehemalige) instead of current ones
+$former = ($_GET['former'] ?? '') === '1';
+
+$universities = [
+    'Darmstadt' => 'TU Darmstadt',
+    'Frankfurt' => 'Goethe Universität Frankfurt',
+    'Mainz' => 'JG|U Mainz',
 ];
+
+$sidebarLinks = [];
+foreach($universities as $loc => $label){
+    $sidebarLinks[] = [
+        'label' => $label,
+        'href' => 'personen.php?location=' . urlencode($loc),
+        'active' => $location === $loc && !$former,
+    ];
+    if ($location === $loc){
+        $sidebarLinks[] = [
+            'label' => t_raw('former_members'),
+            'href' => 'personen.php?location=' . urlencode($loc) . '&former=1',
+            'active' => $former,
+            'sub' => true,
+        ];
+    }
+}
+
+$people = [];
+if ($location !== ''){
+    $stmt = $pdo->prepare("SELECT * FROM people WHERE location = ? AND former = ?");
+    $stmt->execute([$location, $former ? 1 : 0]);
+    $people = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    //sort by lastname
+    usort($people, function ($a, $b){
+        $lastA = substr(strrchr(' ' . $a['name'], ' '), 1);
+        $lastB = substr(strrchr(' ' . $b['name'], ' '), 1);
+        return strcoll($lastA, $lastB) ?: strcmp($a['name'], $b['name']);
+    });
+}
 
 require __DIR__ . '/header.php'; ?>
 
@@ -41,6 +77,16 @@ require __DIR__ . '/header.php'; ?>
                 <a class="icon-link" href="https://www.stochastik.mathematik.uni-mainz.de/" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Website der AG Stochastik, Mainz
                 </a>
+            </p>
+            <?php if ($former): ?>
+                <h2><?= t('former_members') ?></h2>
+            <?php endif; ?>
+            <?php if ($location !== '' && empty($people)): ?>
+                <p class="no-results"><?= $former ? t('no_former_people') : t('no_people') ?></p>
+            <?php endif; ?>
+            <?php if ($location !== ''): ?>
+                <?php require __DIR__ . '/people-grid.php'; ?>
+            <?php endif; ?>
         </div>
     </div>
 </div>

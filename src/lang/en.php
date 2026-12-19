@@ -66,4 +66,7 @@ return [
     'former_members' => 'Former members',
     'privacy_title' => 'Privacy policy',
     'german_only' => 'This page is only available in German',
+
+    'no_people' => 'There are currently no people listed here.',
+    'no_former_people' => 'There are currently no former members listed here.',
 ];
