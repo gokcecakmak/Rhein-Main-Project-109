@@ -44,21 +44,6 @@ CREATE TABLE login_attempts (
     INDEX idx_attempted_at (attempted_at)
 ) DEFAULT CHARSET=utf8mb4;
 
--- Example seminars: past and future, all three cities, three types, one hidden.
--- Future dates are in 2027 so that the list of upcoming seminars does not run empty soon.
-INSERT INTO seminars (type, title, subtitle, speaker, starts_at, ends_at, city, location, room, abstract, hidden) VALUES
-('Oberseminar', 'Example Talk on Markov Chains', NULL, 'Dr. Tom Example (TU Darmstadt)', '2027-01-14 16:15:00', '2027-01-14 17:30:00', 'Darmstadt', 'TU Darmstadt, Schlossgartenstr. 7', 'S2|15 Room 201', 'Short example abstract.', 0),
-('Rhein-Main-Colloquium', 'Example Colloquium on Probability', 'Two talks and a coffee break', 'Prof. Lena Example (JGU Mainz); Dr. Ben Example (Goethe University Frankfurt)', '2027-01-28 15:00:00', '2027-01-28 18:00:00', 'Mainz', 'JGU Mainz, Staudingerweg 9', 'Room 05-432', 'Short example abstract.\nSecond line of the abstract.', 0),
-('Workshop', 'Example Workshop on Time Series', NULL, 'Dr. Jan Example (Goethe University Frankfurt)', '2027-02-11 09:30:00', '2027-02-11 16:00:00', 'Frankfurt', 'Goethe University Frankfurt, Robert-Mayer-Str. 10', 'Room 711', 'Short example abstract.', 0),
-('Oberseminar', 'Example Talk on Random Walks', NULL, 'Dr. Anna Example (TU Darmstadt)', '2027-03-04 16:15:00', NULL, 'Darmstadt', 'TU Darmstadt, Schlossgartenstr. 7', 'S2|15 Room 201', 'Short example abstract.', 0),
-('Rhein-Main-Colloquium', 'Example Colloquium on Statistics', NULL, 'Prof. Max Example (Goethe University Frankfurt)', '2027-04-22 16:00:00', NULL, 'Frankfurt', 'Goethe University Frankfurt, Robert-Mayer-Str. 10', NULL, 'Short example abstract.', 0),
-('Workshop', 'Example Summer Workshop', NULL, 'Dr. Mia Example (JGU Mainz)', '2027-06-17 10:00:00', '2027-06-18 15:00:00', 'Mainz', 'JGU Mainz, Staudingerweg 9', NULL, 'Short example abstract.', 0),
-('Oberseminar', 'Past Example Talk on Statistics', NULL, 'Prof. Paul Example (TU Darmstadt)', '2026-11-05 16:15:00', NULL, 'Darmstadt', 'TU Darmstadt, Schlossgartenstr. 7', 'S2|15 Room 201', 'Short example abstract.', 0),
-('Rhein-Main-Colloquium', 'Past Example Colloquium', NULL, 'Prof. Leo Example (Goethe University Frankfurt)', '2026-11-12 16:00:00', NULL, 'Frankfurt', 'Goethe University Frankfurt, Robert-Mayer-Str. 10', NULL, 'Short example abstract.', 0),
-('Workshop', 'Past Example Workshop', NULL, 'Dr. Mia Example (JGU Mainz)', '2026-09-24 10:00:00', '2026-09-24 16:00:00', 'Mainz', 'JGU Mainz, Staudingerweg 9', NULL, 'Short example abstract.', 0),
-('Oberseminar', 'Old Example Talk from the Archive', NULL, 'Dr. Old Example (TU Darmstadt)', '2018-05-17 16:15:00', NULL, 'Darmstadt', 'TU Darmstadt, Schlossgartenstr. 7', NULL, 'Short example abstract.', 0),
-('Rhein-Main-Colloquium', 'Very Old Example Colloquium', NULL, 'Prof. Early Example (JGU Mainz)', '2003-02-06 16:00:00', NULL, 'Mainz', 'JGU Mainz', NULL, 'Short example abstract.', 0),
-('Oberseminar', 'Hidden Example Talk', NULL, 'Dr. Hidden Example', '2027-02-25 16:15:00', NULL, 'Darmstadt', 'TU Darmstadt, Schlossgartenstr. 7', 'S2|15 Room 201', 'This seminar is hidden on purpose.', 1);
 
 -- Example people (fictional): current and former, all three cities.
 INSERT INTO people (name, title, location, photo, former) VALUES
