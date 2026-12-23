@@ -45,14 +45,7 @@ CREATE TABLE login_attempts (
 ) DEFAULT CHARSET=utf8mb4;
 
 
--- Example people (fictional): current and former, all three cities.
-INSERT INTO people (name, title, location, photo, former) VALUES
-('Anna Example', 'Dr.', 'Darmstadt', NULL, 0),
-('Paul Example', 'Prof. Dr.', 'Darmstadt', NULL, 0),
-('Max Example', 'Prof. Dr.', 'Frankfurt', NULL, 0),
-('Ben Example', 'Dr.', 'Frankfurt', NULL, 0),
-('Eva Example', 'Dr.', 'Mainz', NULL, 0),
-('Old Example', 'Prof. Dr.', 'Darmstadt', NULL, 1);
+
 
 -- Example account for testing the login only. Password: example-password
 INSERT INTO users (username, password_hash) VALUES
