@@ -96,7 +96,7 @@ function seminars_link($type, $archive){
 function date_selects($prefix) {
     $months = t_raw('months');
 
-    echo '<select name="' . $prefix . '_d" aria-label="Tag"><option value=""></option>';
+    echo '<select name="' . $prefix . '_d" aria-label="' . t('day') . '"><option value=""></option>';
     for ($i = 1; $i <= 31; $i++) {
         $sel = (int)($_GET[$prefix . '_d'] ?? 0) === $i ? ' selected' : '';
         echo "<option value=\"$i\"$sel>$i</option>";
@@ -111,7 +111,7 @@ function date_selects($prefix) {
     }
     echo '</select>';
 
-    echo '<select name="' . $prefix . '_y" aria-label="' . t('month') .'"><option value=""></option>';
+    echo '<select name="' . $prefix . '_y" aria-label="' . t('year') .'"><option value=""></option>';
     for ($y = (int)date('Y') + 2; $y >= 2000; $y--) {   // archive goes back to 2000
         $sel = (int)($_GET[$prefix . '_y'] ?? 0) === $y ? ' selected' : '';
         echo "<option value=\"$y\"$sel>$y</option>";
@@ -150,7 +150,7 @@ require __DIR__ . '/header.php';
                         <a href="<?= e(seminars_link($t, false)) ?>" class="<?= $type === $t && !$archive ? 'active' : '' ?>"><?= e($t) ?></a>
                     </li>
                 <?php endforeach; ?>
-                <li><a href="seminars.php?archive=1" class="<?= $archive && $type === '' ? 'active' : '' ?>"><?= t('nav_archive') ?></a></li>
+                <li><a href="seminars.php?archive=1" class="<?= $archive ? 'active' : '' ?>"><?= t('nav_archive') ?></a></li>
             </ul>
         </aside>
 
@@ -174,8 +174,8 @@ require __DIR__ . '/header.php';
                 <?php endif; ?>
 
                 <div class="filter-dates">
-                    <?= t('filter_from') ?><?php date_selects('from'); ?>
-                    <?= t('filter_to') ?><?php date_selects('to'); ?>
+                    <?= t('filter_from') ?> <?php date_selects('from'); ?>
+                    <?= t('filter_to') ?> <?php date_selects('to'); ?>
                 </div>
 
                 <div class="filter-buttons">
@@ -194,19 +194,20 @@ require __DIR__ . '/header.php';
                 <article class="seminar-item">
                     <div class="date-badge"><?= date(t_raw('date_format'), $time) ?></div>
                     <div class="seminar-body">
-                        <h3><?= e($s['title']) ?></h3>
+                        <h3><a href="seminar.php?id=<?= (int)$s['id']?>"><?= e($s['title'])?></a></h3>
                         <div class="seminar-meta">
                             <?= e($s['type']) ?> &nbsp;|&nbsp; <?= date('H:i', $time) ?><?= t('time_suffix') ?>
                         </div>
                         <?php if (!empty($s['speaker'])): ?>
-                            <p><strong><?= t('speaker') ?></strong> <?= e($s['speaker']) ?></p>
+                            <p><strong><?= t('speaker') ?>:</strong> <?= e($s['speaker']) ?></p>
                         <?php endif; ?>
                         <?php if (!empty($s['location'])): ?>
-                            <p><strong><?= t('location') ?></strong> <?= e($s['location']) ?></p>
+                            <p><strong><?= t('location') ?>:</strong> <?= e($s['location']) ?></p>
                         <?php endif; ?>
                         <?php if (!empty($s['abstract'])): ?>
-                            <p class="abstract"><?= nl2br(e($s['abstract'])) ?></p>
+                            <p class="abstract"><?= e(mb_strimwidth($s['abstract'], 0, 300, ' ...', 'UTF-8'))?></p>
                         <?php endif; ?>
+                        <a class="more" href="seminar.php?id=<?= (int)$s['id']?>">&raquo; <?= t('more')?></a>
                     </div>
                 </article>
             <?php endforeach; ?>

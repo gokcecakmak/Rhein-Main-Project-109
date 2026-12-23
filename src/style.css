@@ -929,3 +929,122 @@ nav .dropdown a:hover {
     padding-left: 16px;
     margin-top: -6px;
 }
+
+/*grey note when a list is empty*/
+.empty-note {
+    color: var(--grey);
+}
+
+/*----seminar list for title link and "Merh erfahren"---*/
+.seminar-body h3 a{
+    color: var(-text);
+}
+
+.seminar-body h3 a:hover {
+    color: var(--orange);
+}
+
+.seminar-body .more{
+    display: inline-block;
+    margin-top: 4px;
+}
+
+/*-----seminar detail page(seminar.php)-----*/
+.seminar-detail h1{
+    margin-bottom: 14px;
+}
+
+.detail-type {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.detail-type svg{
+    width: 20px;
+    height: 20px;
+    fill: var(--grey);
+}
+
+.detail-when {
+    color: var(--grey);
+}
+
+.detail-abstract {
+    text-align: justify;
+    margin: 20px 0 10px;
+}
+
+.seminar-detail h2{
+    font-size: 1.15rem;
+    color: var(--orange);
+    margin: 28px 0 6px;
+}
+
+.seminar-detail h2 + p{
+    margin-top: 0;
+}
+
+/*---two round ornage "pills" at botttom---*/
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 36px 0 24px;
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 26px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--orange);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    filter: drop-shadow(1px 2px 2px rgba(0,0,0,.2));
+}
+
+.pill-dark {
+    cursor: pointer;
+}
+
+.page a.pill-dark:hover, .pill-dark:hover{
+    color: #fff; 
+    text-decoration: none;
+    filter: drop-shadow(1px 2px 3px rgba(0,0,0,.35));
+}
+
+.back-link {
+    color: var(--grey) !important;
+}
+
+.back-link:hover {
+    color: var(--orange) !important;
+}
+
+/*-----printing / "save as pdf"-----*/
+@media print{
+    .topbar, header, footer, .page-banner, .breadcrumb, .sidebar, .detail-actions, .back-link, .footer-dark, .footer-bottom, .footer-info, .menu-toggle {
+        display: none !important;
+    }
+
+    .with-sidebar {
+        display: block;
+    }
+
+    .page{
+        padding: 0;
+        max-width: none;
+    }
+
+    body {
+        font-size: 12pt;
+        color: #000;
+    }
+
+    .seminar-detail h1, .seminar-detail h2{
+        color: #000;
+    }
+}

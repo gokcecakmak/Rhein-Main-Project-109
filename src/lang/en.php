@@ -42,6 +42,14 @@ return [
     'archive_search' => 'Search in archive',
     'archive_search_placeholder' => 'Title, speaker, location, abstract ....',
     'search_button' => 'Search',
+    'date_label' => 'Date',
+    'time_label' => 'Time',
+    'organizer' => 'Organiser',
+    'partners' => 'Cooperation partners',
+    'no_registration' => "No registration is required for this event.",
+    'print_pdf' => "PDF / Print",
+    'back_overview' => 'Back to Overview',
+    'seminar_not_found' => 'Sorry, this event could not be found.',
     'no_events' => 'Unfortunately, no events could be found at the moment.',
     'speaker' => 'Speaker',
     'location' => 'Location',
@@ -50,10 +58,12 @@ return [
 
     //Personen
     'people_title' => 'Stochastics research groups',
-    'people_intro' => 'Here you can find the researchers in stochastics at the universities of',
+    'people_intro' => 'Here you can find the researchers in stochastics at the universities of ',
     'and' => 'and',
     'people_full_list' => 'For a complete list of all members of the research groups, please use the following external links:',
     'people_group_site' => 'Website of the stochastics group',
+    'email' => 'Email', 
+    'web_profile' => 'Web profile',
 
     //Kontak, Über uns, Sitemap, datenschutz
     'postal_addresses' => 'Postal addresses',
@@ -62,6 +72,7 @@ return [
     'map_title_2' => 'Geographical location',
     'map_alt' => 'Map of the universities of Darmstadt, Frankfurt und Mainz',
     'close' => 'Close',
+    'team' => 'Team',
     'sitemap_title' => 'Site overview',
     'former_members' => 'Former members',
     'privacy_title' => 'Privacy policy',

@@ -414,6 +414,84 @@ class PublicPagesTest extends HttpTestCase
     }
 
     // ------------------------------------------------------------------
+    // Seminar detail page (seminar.php?id=...)
+    // ------------------------------------------------------------------
+
+    /** Id of the seminar with this title. */
+    private function seminarId(string $title): int
+    {
+        $stmt = $this->db->prepare('SELECT id FROM seminars WHERE title = ?');
+        $stmt->execute([$title]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    public function testListLinksToTheDetailPage(): void
+    {
+        $this->addSeminar('Linked Talk', 'Workshop', $this->inDays(5));
+        $id = $this->seminarId('Linked Talk');
+
+        $body = $this->get('/seminars.php')['body'];
+
+        $this->assertStringContainsString('href="seminar.php?id=' . $id . '"', $body);
+        $this->assertStringContainsString('Mehr erfahren', $body);
+    }
+
+    public function testDetailPageShowsAllInformation(): void
+    {
+        $this->addSeminar('Detail Talk', 'Workshop', $this->inDays(5));
+        $id = $this->seminarId('Detail Talk');
+
+        $body = $this->getWithoutErrors("/seminar.php?id=$id")['body'];
+
+        $this->assertStringContainsString('<h1>Detail Talk</h1>', $body);
+        $this->assertStringContainsString('Test Speaker', $body);
+        $this->assertStringContainsString('Test Room', $body);
+        $this->assertStringContainsString('Test abstract', $body);
+        $this->assertStringContainsString('keine Anmeldung erforderlich', $body);
+        $this->assertStringContainsString('href="seminars.php?type=Workshop" class="active"', $body);
+    }
+
+    public function testListShowsShortAbstractDetailPageTheFullOne(): void
+    {
+        $long = str_repeat('Long abstract sentence. ', 40) . 'THE END';
+        $this->db->prepare(
+            'INSERT INTO seminars (type, title, speaker, starts_at, location, abstract, hidden) VALUES (?, ?, ?, ?, ?, ?, 0)'
+        )->execute(['Workshop', 'Long Talk', 'S', $this->inDays(5), 'R', $long]);
+
+        $this->assertStringNotContainsString('THE END', $this->get('/seminars.php')['body']);
+        $this->assertStringContainsString('THE END', $this->get('/seminar.php?id=' . $this->seminarId('Long Talk'))['body']);
+    }
+
+    public function testBackLinkLeadsToArchiveForPastSeminars(): void
+    {
+        $this->addSeminar('Old Talk', 'Workshop', $this->inDays(-30));
+        $body = $this->get('/seminar.php?id=' . $this->seminarId('Old Talk'))['body'];
+
+        $this->assertStringContainsString('class="back-link" href="seminars.php?type=Workshop&amp;archive=1"', $body);
+    }
+
+    public function testHiddenOrUnknownSeminarGives404(): void
+    {
+        $this->addSeminar('Secret Talk', 'Workshop', $this->inDays(5), hidden: true);
+        $hiddenId = $this->seminarId('Secret Talk');
+
+        foreach (["/seminar.php?id=$hiddenId", '/seminar.php?id=999999', '/seminar.php?id=abc', '/seminar.php', '/seminar.php?id[]=1'] as $url) {
+            $res = $this->get($url);
+            $this->assertSame(404, $res['status'], "$url should give 404.");
+            $this->assertStringNotContainsString('Secret Talk', $res['body']);
+        }
+    }
+
+    public function testDetailPageInEnglishAndEscaped(): void
+    {
+        $this->addSeminar('<script>x</script>', 'Workshop', $this->inDays(5));
+        $body = $this->getWithoutErrors('/seminar.php?id=' . $this->seminarId('<script>x</script>') . '&lang=en')['body'];
+
+        $this->assertStringContainsString('No registration is required for this event.', $body);
+        $this->assertStringNotContainsString('<script>x</script>', $body);
+    }
+
+    // ------------------------------------------------------------------
     // Language switch (German / English)
     // ------------------------------------------------------------------
 
