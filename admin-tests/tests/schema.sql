@@ -10,19 +10,28 @@ DROP TABLE IF EXISTS people;
 
 CREATE TABLE seminars (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    type VARCHAR(50) NOT NULL,
-    title VARCHAR(200) NOT NULL,
-    speaker VARCHAR(100) NOT NULL,
+    legacy_id INT NULL UNIQUE,              -- event number from the old website (CSV import)
+    type VARCHAR(50) NOT NULL,              -- e.g. Oberseminar, Rhein-Main-Colloquium, Workshop
+    title VARCHAR(255) NOT NULL,
+    subtitle VARCHAR(255) NULL,
+    speaker TEXT NOT NULL,                  -- one or more speakers, with affiliation
     starts_at DATETIME NOT NULL,
-    location VARCHAR(200) NOT NULL,
+    ends_at DATETIME NULL,
+    city VARCHAR(20) NULL,                  -- Darmstadt, Frankfurt, Mainz or Other (for the location filter)
+    location VARCHAR(200) NOT NULL,         -- full address / building
+    room VARCHAR(100) NULL,
     abstract TEXT,
-    hidden TINYINT(1) NOT NULL DEFAULT 0
+    hidden TINYINT(1) NOT NULL DEFAULT 0,
+    INDEX idx_starts_at (starts_at),
+    INDEX idx_city (city)
 ) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE people (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    location VARCHAR(100) NOT NULL,
+    title VARCHAR(100) NULL,                -- e.g. Prof. Dr.
+    location VARCHAR(100) NOT NULL,         -- Darmstadt, Frankfurt or Mainz
+    photo VARCHAR(255) NULL,                -- file name in src/img/people/
     former TINYINT(1) NOT NULL DEFAULT 0
 ) DEFAULT CHARSET=utf8mb4;
 
