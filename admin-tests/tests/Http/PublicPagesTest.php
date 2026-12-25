@@ -340,8 +340,9 @@ class PublicPagesTest extends HttpTestCase
 
         $this->assertStringContainsString('Past Mainz Talk', $body);
         $this->assertStringNotContainsString('Past Workshop', $body);
-        // Sidebar links stay in the archive
-        $this->assertStringContainsString('href="seminars.php?type=Workshop&amp;archive=1"', $body);
+        // Sidebar links lead to the normal (upcoming) list of the type
+        $this->assertStringContainsString('href="seminars.php?type=Workshop" class=""', $body);
+        $this->assertStringNotContainsString('name="q"', $this->get('/seminars.php?type=Workshop')['body']);
     }
 
     public function testUpcomingListLinksToArchiveOfSameType(): void

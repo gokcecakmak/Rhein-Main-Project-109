@@ -41,8 +41,7 @@ $types = $pdo->query(
                             </a>
                         </li>
                     <?php endforeach; ?>
-                    <li><a href=""><?= t('nav_other_events')?></a></li>
-                    <li><a href="archiv.php"><?= t('nav_archive')?></a></li>
+                    <li><a href="seminars.php?archive=1"><?= t('nav_archive')?></a></li>
                 </ul>
                 <li><a href="ueber-uns.php"><?= t('nav_about')?></a></li>
                 <li><a href="personen.php"><?= t('nav_people')?></a></li>
