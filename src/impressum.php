@@ -2,23 +2,26 @@
 
 <section class="page-banner" style="background-image: url('img/banner-ueber-uns.jpg');">
     <div class="container">
-        <h2 class="banner-title">Impressum</h2>
+        <h2 class="banner-title"><?= t('imprint')?></h2>
     </div>
 </section>
 
 <div class="container breadcrumb">
-    <a href="index.php" aria-label="Startseite">
+    <a href="index.php" aria-label="<?= t('nav_home')?>">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>
     </a>
     <span>/</span>
-    <a href="impressum.php">Impressum</a>
+    <?= t('imprint')?>
 </div>
 
 <div class="container page page-wide">
     <div class="with-sidebar">
         <?php require __DIR__ . '/sidebar.php'; ?>
         <div class="page-content">
-            <h1>Impressum</h1>
+            <h1><?= t('imprint')?></h1>
+            <?php if ($lang === 'en'): ?>
+                <p class="german-only"><?= t('german_only')?></p>
+            <?php endif; ?>
             <div class="contact-addresses">
                 <p><strong>Fachbereich Mathematik - Stochastik</strong><br>
                 Technische Universität Darmstadt<br>
@@ -51,18 +54,12 @@
 
 		        <h3>Konzeption und Design</h3>
                 <p>cc design | Constanze Cassier | Dipl. -Designerin<br>
-                Gabriele-von-Fechenbach-Straße 5<br>
-                64807 Dieburg<br>
-                Telefon: 06071 210899<br>
                 <a href="mailto:cc@constanzecassier.de">cc@constanzecassier.de</a></p>
 
-			    <h3>Konzeption und TYPO3-Realisierung</h3>
-			    <p>Designwerkstatt Dana Brösdorf<br>
-                Forststraße 24a<br>
-                64732 Bad König<br>
-                Telefon: 06063 5036879<br>
-                <a href="mailto:info@designerwerkstatt.net">info@designerwerkstatt.net</a><br>
-                <a href="https://www.designerwerkstatt.net" target="_blank" real="noopener">www.designerwerkstatt.net</a></p>
+			    <h3>Umsetzung</h3>
+                <p>Studierende des Teamprojekts Softwareentwicklung(TPSE)<br>
+                Technische Universität Darmstadt, Wintersemester 2026/27<br>
+                Gökce Cakmak, Yagmur Seven, Arusyak Grigoryan, Selma Naz Öner, Arda Ege Karakaslioglu, Yu Xian Khoo
 			    </div>
             </div>
         </div>

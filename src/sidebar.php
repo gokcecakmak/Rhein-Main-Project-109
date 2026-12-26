@@ -1,10 +1,10 @@
 <?php 
 if (!isset($sidebarLinks)){
     $infoPages = [
-        'kontakt.php' => 'Kontakt',
-        'impressum.php' => 'Impressum',
-        'datenschutz.php' => 'Datenschutz',
-        'sitemap.php' => 'Site map',
+        'kontakt.php' => t_raw('nav_contact'),
+        'impressum.php' => t_raw('imprint'),
+        'datenschutz.php' => t_raw('privacy'),
+        'sitemap.php' => t_raw('sitemap'),
     ];
     $sidebarLinks = [];
     foreach ($infoPages as $file => $label){
@@ -16,7 +16,7 @@ if (!isset($sidebarLinks)){
 <aside class="sidebar">
     <ul>
         <?php foreach ($sidebarLinks as $link): ?>
-            <li>
+            <li class="<?= !empty($link['sub']) ? 'sidebar-sub' : '' ?>">
                 <a href="<?= htmlspecialchars($link['href'], ENT_QUOTES, 'UTF-8') ?>" class="<?= $link['active'] ? 'active' : '' ?>">
                     <?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8')?>
                 </a>

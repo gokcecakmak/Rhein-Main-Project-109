@@ -1,9 +1,9 @@
 <!-- University logos -->
 <footer>
     <div class="container">
-        <img class="uni-logo" src="img/tu_darmstadt_2.png" alt="Technische Universität Darmstadt">
-        <img class="uni-logo" src="img/gu_frankfurt.png" alt="Goethe-Universität Frankfurt am Main">
-        <img class="uni-logo" src="img/logo_mainz.png" alt="Johannes Gutenberg-Universität Mainz">
+        <a href="https://www.tu-darmstadt.de/"><img class="uni-logo" src="img/tu_darmstadt_2.png" alt="Technische Universität Darmstadt"></a>
+        <a href="https://www.uni-frankfurt.de/de"><img class="uni-logo" src="img/gu_frankfurt.png" alt="Goethe-Universität Frankfurt am Main"></a>
+        <a href="https://www.uni-mainz.de/"><img class="uni-logo" src="img/logo_mainz.png" alt="Johannes Gutenberg-Universität Mainz"></a>
     </div>
 </footer>
 
@@ -11,26 +11,26 @@
  <section class="footer-dark">
     <div class="container">
         <div class="footer-col">
-            <h4>Überblick</h4>
+            <h4><?= t('footer_overview')?></h4>
             <ul>
-                <li><a href="kontakt.php">Kontakt</a></li>
-                <li><a href="impressum.php">Impressum</a></li>
-                <li><a href="datenschutz.php">Datenschutz</a></li>
-                <li><a href="sitemap.php">Site map</a></li>
+                <li><a href="kontakt.php"><?= t('nav_contact')?></a></li>
+                <li><a href="impressum.php"><?= t('imprint')?></a></li>
+                <li><a href="datenschutz.php"><?= t('privacy')?></a></li>
+                <li><a href="sitemap.php"><?= t('sitemap')?></a></li>
             </ul>
         </div>
 
         <div class="footer-col">
-            <h4>Kontakt</h4>
+            <h4><?= t('footer_contact')?></h4>
             <p>
-                Fachbereich Mathematik - Stochastik<br>
+                <?= t('dept_darmstadt')?><br>
                 Technische Universität Darmstadt<br>
                 Schlossgartenstraße 7<br>
                 64289 Darmstadt
             </p>
             <p>
-                Telefon: +49 6151 16-23380<br>
-                Telefax: +49 6151 16-23381<br>
+                <?= t('phone')?>: +49 6151 16-23380<br>
+                <?= t('fax')?>: +49 6151 16-23381<br>
                 <a class="icon-link" href="mailto:info@stochastik-rhein-main.de">
                     <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg>info@stochastik-rhein-main.de
                 </a><br>

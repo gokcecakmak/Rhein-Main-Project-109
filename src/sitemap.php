@@ -1,8 +1,10 @@
-<?php require __DIR__ . '/db.php';
+<?php 
+require_once __DIR__ . '/lang.php';
+require_once __DIR__ . '/db.php';
 
 //All seminar types that exist in the database
 $types = $pdo->query(
-    "SELECT DISTINCT type FROM seminars WHERE hidden = 0 ORDER BY type"
+    "SELECT DISTINCT type FROM seminars WHERE hidden = 0 ORDER BY type = 'Andere Veranstaltungen', type"
 )->fetchAll(PDO::FETCH_COLUMN);
 ?>
 
@@ -10,28 +12,28 @@ $types = $pdo->query(
 
 <section class="page-banner" style="background-image: url('img/banner-ueber-uns.jpg');">
     <div class="container">
-        <h2 class="banner-title">Site map</h2>
+        <h2 class="banner-title"><?= t('sitemap')?></h2>
     </div>
 </section>
 
 <div class="container breadcrumb">
-    <a href="index.php" aria-label="Startseite">
+    <a href="index.php" aria-label="<?= t('nav_home')?>">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>
     </a>
     <span>/</span>
-    <a href="sitemap.php">Site map</a>
+    <?= t('sitemap')?>
 </div>
 
 <div class="container page page-wide">
     <div class="with-sidebar">
         <?php require __DIR__ . '/sidebar.php'; ?>
         <div class="page-content">
-            <h1>Seitenübersicht</h1>
+            <h1><?= t('sitemap_title')?></h1>
             <ul class="sitemap">
-                <li><a href="index.php">Startseite</a></li>
-                <li><a href="seminars.php">Veranstaltungen</a></li>
+                <li><a href="index.php"><?= t('nav_home')?></a></li>
+                <li><a href="seminars.php"><?= t('nav_events')?></a></li>
                 <ul>
-                    <li><a href="index.php">Aktuelle Veranstaltungen</a></li>
+                    <li><a href="index.php"><?= t('nav_current_events')?></a></li>
                     <?php foreach ($types as $t): ?>
                         <li>
                             <a href="seminars.php?type=<?= urlencode($t) ?>">
@@ -39,31 +41,29 @@ $types = $pdo->query(
                             </a>
                         </li>
                     <?php endforeach; ?>
-                    <li><a href="">Andere Veranstaltungen</a></li>
-                    <li><a href="archiv.php">Archiv</a></li>
+                    <li><a href="seminars.php?archive=1"><?= t('nav_archive')?></a></li>
                 </ul>
-                <li><a href="ueber-uns.php">Über uns</a></li>
-                <li><a href="">Personen</a></li>
+                <li><a href="ueber-uns.php"><?= t('nav_about')?></a></li>
+                <li><a href="personen.php"><?= t('nav_people')?></a></li>
                 <ul>
                     <li><a href="https://www.tu-darmstadt.de/">TU Darmstadt</a></li>
                     <ul>
-                        <li><a href="index.php">Ehemalige</a></li>
+                        <li><a href="index.php"><?= t('former_members')?></a></li>
                     </ul>
                 </ul>
                 <ul>
                     <li><a href="https://www.uni-frankfurt.de/de">Goethe Universität Frankfurt</a></li>
                     <ul>
-                        <li><a href="index.php">Ehemalige</a></li>
+                        <li><a href="index.php"><?= t('former_members')?></a></li>
                     </ul>
                 </ul>
                 <ul>
                     <li><a href="https://www.uni-mainz.de/">JG|U Mainz</a></li>
                     <ul>
-                        <li><a href="index.php">Ehemalige</a></li>
+                        <li><a href="index.php"><?= t('former_members')?></a></li>
                     </ul>
                 </ul>
-                <li><a href="kontakt.php">Kontakt</a></li>
-                <li><a href="news.php">News</a></li>
+                <li><a href="kontakt.php"><?= t('nav_contact')?></a></li>
         </div>
         </div>
     </div>

@@ -746,3 +746,305 @@ nav .dropdown a:hover {
         margin-bottom: 4px;
     }
 }
+
+/* ============ Mobile and small windows ========== */
+
+/* ☰ button: hidden on big screens */
+.menu-toggle {
+    display: none;
+    background: none; 
+    border: 0;
+    font-size: 28px;
+    color: #35353b;
+    cursor: pointer;
+    filter: none;
+    padding: 0;
+}
+
+@media (max-width: 900px) {
+
+    /* header: logo left, ☰right, menu below */
+    header .container {flex-wrap: wrap;}
+    .menu-toggle {display: block;}
+    .logo img {height: 40px;}
+
+    /* Menu hidden until ☰  is clicked */
+    header nav {display: none; width: 100%;}
+    header nav.open {display: block;}
+
+    header nav ul {
+        flex-direction: column;
+        gap: 0;
+        margin-top: 15px;
+    }
+    header nav li a {
+        display: block;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+    }
+    /* Dropdowns: always open, indented under their item */
+    nav .dropdown {
+        display: block;
+        position: static;
+        border: 0;
+        box-shadow: none;
+        min-width: 0;
+        padding-left: 20px;
+    }
+    nav .dropdown a {white-space: normal;}
+
+    /* Start page: columns below each other */
+    .features .container {grid-template-columns: 1fr;}
+
+    /* Banners smaller */
+    .banner {height: 200px;}
+    .page-banner{height: 150px;}
+    .banner-title {font-size: 1.5rem; margin-top: 30px;}
+
+    /* Footer: logos and columns below each other */
+    footer .container {flex-direction: column; gap: 25px;}
+    .uni-logo {height: 55px;}
+    .footer-dark .container {flex-direction: column; gap: 10px;}
+}
+
+/* ==================Archive page search button=============== */
+.archive-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 18px;
+}
+
+.archive-search label {
+    white-space: nowrap;
+}
+
+.archive-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #fff;
+    font: inherit;
+    font-size: 15px;
+}
+
+.archive-search input:focus{
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(242, 140, 22, .2);
+}
+
+.filter-box .archive-search button{
+    background: #efefef;
+    color: var(--text);
+    border: 1px solid #8d8d90;
+    border-radius: 3px;
+    padding: 7px 16px;
+    font: inherit;
+    font-size: 15px;
+    filter: none;
+    cursor: pointer;
+}
+
+.filter-box .archive-search button:hover{
+    background: #e2e2e2;
+}
+
+@media (max-width: 600px){
+    .archive-search{
+        flex-wrap: wrap;
+    }
+
+    .archive-search input{
+        flex-basis: 100%;
+    }
+}
+
+/*=====people cards (where photo is on the left side) ====*/
+.people-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 30px;
+    margin-top: 30px;
+}
+
+.person{
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.person-photo{
+    flex: 0 0 110px;
+    width: 110px;
+    height: 140px;
+    overflow: hidden;
+    background: #ececee;
+}
+
+.person-photo img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter .4s;
+}
+
+.person:hover .person-photo img,
+.person:focus-within .person-photo img{
+    filter: grayscale(0%);
+}
+
+.person-photo svg{
+    width: 100%;
+    height: 100%;
+    fill: #c9c9cc;
+}
+
+.person-info h3{
+    margin: 0 0 10px;
+    font-size: 1.1.rem;
+    color: var(--orange);
+}
+
+.person-info .icon-link {
+    color: var(--grey);
+}
+
+.person-info .icon-link:hover{
+    color: var(--orange);
+}
+
+@media (max-width: 700px){
+    .people-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+/*indented sub-entry in the sidebar */
+.sidebar .sidebar-sub{
+    padding-left: 16px;
+    margin-top: -6px;
+}
+
+/*grey note when a list is empty*/
+.empty-note {
+    color: var(--grey);
+}
+
+/*----seminar list for title link and "Merh erfahren"---*/
+.seminar-body h3 a{
+    color: var(-text);
+}
+
+.seminar-body h3 a:hover {
+    color: var(--orange);
+}
+
+.seminar-body .more{
+    display: inline-block;
+    margin-top: 4px;
+}
+
+/*-----seminar detail page(seminar.php)-----*/
+.seminar-detail h1{
+    margin-bottom: 14px;
+}
+
+.detail-type {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.detail-type svg{
+    width: 20px;
+    height: 20px;
+    fill: var(--grey);
+}
+
+.detail-when {
+    color: var(--grey);
+}
+
+.detail-abstract {
+    text-align: justify;
+    margin: 20px 0 10px;
+}
+
+.seminar-detail h2{
+    font-size: 1.15rem;
+    color: var(--orange);
+    margin: 28px 0 6px;
+}
+
+.seminar-detail h2 + p{
+    margin-top: 0;
+}
+
+/*---two round ornage "pills" at botttom---*/
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 36px 0 24px;
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 26px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--orange);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    filter: drop-shadow(1px 2px 2px rgba(0,0,0,.2));
+}
+
+.pill-dark {
+    cursor: pointer;
+}
+
+.page a.pill-dark:hover, .pill-dark:hover{
+    color: #fff; 
+    text-decoration: none;
+    filter: drop-shadow(1px 2px 3px rgba(0,0,0,.35));
+}
+
+.back-link {
+    color: var(--grey) !important;
+}
+
+.back-link:hover {
+    color: var(--orange) !important;
+}
+
+/*-----printing / "save as pdf"-----*/
+@media print{
+    .topbar, header, footer, .page-banner, .breadcrumb, .sidebar, .detail-actions, .back-link, .footer-dark, .footer-bottom, .footer-info, .menu-toggle {
+        display: none !important;
+    }
+
+    .with-sidebar {
+        display: block;
+    }
+
+    .page{
+        padding: 0;
+        max-width: none;
+    }
+
+    body {
+        font-size: 12pt;
+        color: #000;
+    }
+
+    .seminar-detail h1, .seminar-detail h2{
+        color: #000;
+    }
+}
