@@ -195,14 +195,17 @@ require __DIR__ . '/header.php';
                     <div class="date-badge"><?= date(t_raw('date_format'), $time) ?></div>
                     <div class="seminar-body">
                         <h3><a href="seminar.php?id=<?= (int)$s['id']?>"><?= e($s['title'])?></a></h3>
+                        <?php if (!empty($s['subtitle'])): ?>
+                            <p class="seminar-subtitle"><?= e($s['subtitle']) ?></p>
+                        <?php endif; ?>
                         <div class="seminar-meta">
-                            <?= e($s['type']) ?> &nbsp;|&nbsp; <?= date('H:i', $time) ?><?= t('time_suffix') ?>
+                            <?= e($s['type']) ?> &nbsp;|&nbsp; <?= date('H:i', $time) ?><?= !empty($s['ends_at']) ? '-' . date('H:i', strtotime($s['ends_at'])) : '' ?><?= t('time_suffix') ?>
                         </div>
                         <?php if (!empty($s['speaker'])): ?>
                             <p><strong><?= t('speaker') ?>:</strong> <?= e($s['speaker']) ?></p>
                         <?php endif; ?>
                         <?php if (!empty($s['location'])): ?>
-                            <p><strong><?= t('location') ?>:</strong> <?= e($s['location']) ?></p>
+                            <p><strong><?= t('location') ?>:</strong> <?= e($s['location']) ?><?= !empty($s['room']) ? ', ' . e($s['room']) : '' ?></p>
                         <?php endif; ?>
                         <?php if (!empty($s['abstract'])): ?>
                             <p class="abstract"><?= e(mb_strimwidth($s['abstract'], 0, 300, ' ...', 'UTF-8'))?></p>

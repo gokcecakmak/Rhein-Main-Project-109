@@ -1048,3 +1048,8 @@ nav .dropdown a:hover {
         color: #000;
     }
 }
+.seminar-subtitle {
+    color: var(--grey);
+    font-style: italic;
+    margin: -4px 0 8px;
+}
