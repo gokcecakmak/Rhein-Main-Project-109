@@ -91,6 +91,9 @@ require __DIR__ . '/header.php';
                 <p><a class="back-link" href="seminars.php">&laquo; <?= t('back_overview') ?></a></p>
             <?php else: ?>
                 <h1><?= e($seminar['title']) ?></h1>
+                <?php if (!empty($seminar['subtitle'])): ?>
+                    <p class="seminar-subtitle"><?= e($seminar['subtitle']) ?></p>
+                <?php endif; ?>
                 <div class="detail-type">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h2V2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 6v10h14V10H5z"/></svg>
                     <?= e($seminar['type'])?>
@@ -112,7 +115,7 @@ require __DIR__ . '/header.php';
                 </p>
 
                 <h2><?= t('location')?></h2>
-                <p><?= nl2br(e($seminar['location']))?></p>
+                <p><?= nl2br(e($seminar['location']))?><?php if (!empty($seminar['room'])): ?><br><?= e($seminar['room']) ?><?php endif; ?></p>
 
                 <?php if (!empty($seminar['organizer'])): ?>
                     <h2><?= t('organizer') ?></h2>
